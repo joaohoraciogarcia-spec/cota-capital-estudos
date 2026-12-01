@@ -3,7 +3,19 @@
 <meta name="theme-color" content="#060A10">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="/diario/diario.css"><link rel="stylesheet" href="/assets/site.css"></head><body><div class="w">
+<link rel="stylesheet" href="/diario/diario.css"><link rel="stylesheet" href="/assets/site.css">
+<style>
+.regs{border:0;padding:0;margin:4px 0 16px}
+.regs .lg{display:block;font:600 14px var(--b);color:var(--ink2);margin:0 0 9px}
+.reg{display:flex;align-items:flex-start;gap:11px;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#08121C;margin:0 0 8px;cursor:pointer;transition:border-color .15s,opacity .15s}
+.reg:hover{border-color:#2A4056}
+.reg.sel{border-color:var(--gold)}
+.reg input{margin:1px 0 0;width:18px;height:18px;accent-color:var(--gold);flex:0 0 auto;cursor:pointer}
+.reg b{display:block;font:600 15px var(--b);color:var(--ink)}
+.reg small{color:var(--mut);font-size:13px;line-height:1.4}
+.reg.off{cursor:default;opacity:.62}.reg.off:hover{border-color:var(--line)}
+.reg .soon{display:inline-block;font:700 10px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:2px 7px;margin-left:7px;vertical-align:2px}
+</style></head><body><div class="w">
 <header class="cci-nav"><a class="cci-brand" href="/"><span class="cci-seal"><img src="/assets/selo.png" alt=""></span><span><b>Cota Capital Intelligence</b><small>Mercado imobiliário do sul do Brasil</small></span></a><div class="cci-links" role="navigation" aria-label="Principal"><a href="/">Início</a><a href="/estudos">Estudos</a><a href="/painel">Painel SC</a><span class="cci-news"><a href="/news" class="cci-news-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V5Zm13 4h3v9a2 2 0 0 1-4 0M7 9h7M7 12.5h7M7 16h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>News<em>SC</em></a><a href="/news-rs" class="cci-news-b">RS</a></span><a href="/diario" class="cci-cta" aria-current="page">Diário</a></div></header>
 <main>
 <section class="hero">
@@ -16,6 +28,12 @@
 <ul class="inc"><li>Uma edição por dia, às 9h, no seu e-mail</li><li>Balneário Camboriú, Itajaí, Itapema, Porto Belo e região</li><li>Curadoria da SC Cota Capital Intelligence</li></ul>
 <form id="f" novalidate><label class="fld" for="email">Seu melhor e-mail</label>
 <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="seu@email.com.br" required>
+<fieldset class="regs" id="regs"><span class="lg">Quais regiões você quer receber? (uma edição por dia para cada)</span>
+<label class="reg sel"><input type="checkbox" name="regiao" value="litoral-sc" checked><span><b>Litoral de Santa Catarina</b><small>Itajaí, Balneário Camboriú, Itapema, Porto Belo e região</small></span></label>
+<label class="reg off"><input type="checkbox" name="regiao" value="litoral-norte-rs" disabled><span><b>Litoral Norte Gaúcho<span class="soon">Em breve</span></b><small>Capão da Canoa, Torres, Xangri-lá e região</small></span></label>
+<label class="reg off"><input type="checkbox" name="regiao" value="gramado-canela" disabled><span><b>Gramado e Canela · Serra<span class="soon">Em breve</span></b><small>Região das Hortênsias</small></span></label>
+<label class="reg off"><input type="checkbox" name="regiao" value="porto-alegre-rm" disabled><span><b>Porto Alegre e Região Metropolitana<span class="soon">Em breve</span></b><small>Capital e Grande Porto Alegre</small></span></label>
+</fieldset>
 <button class="btn" id="go" type="submit">Assinar agora</button></form>
 <p class="msg" id="m" role="status" aria-live="polite"></p>
 <p class="secure"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento seguro pelo Mercado Pago. Use o mesmo e-mail na finalização.</p>
@@ -46,10 +64,13 @@
 <form id="amostra" class="inl" novalidate><label class="fld" for="amostra-email" style="position:absolute;left:-9999px">E-mail para a amostra</label><input id="amostra-email" type="email" autocomplete="email" placeholder="seu@email.com.br" required><button class="btn" type="submit">Quero a amostra</button></form><p class="msg" role="status" aria-live="polite"></p></div>
 </div></footer><footer class="cci-foot"><div class="cci-fr"><div class="cci-fb"><b>Cota Capital Intelligence</b><span>Inteligência de mercado imobiliário do sul do Brasil.</span></div><div class="cci-fl" role="navigation" aria-label="Rodapé"><a href="/">Início</a><a href="/estudos">Estudos</a><a href="/painel">Painel do Incorporador</a><a href="/news">News SC</a><a href="/news-rs">News RS</a><a href="/diario">Diário Imobiliário</a><a href="/diario/cancelar">Cancelar assinatura</a><a href="https://cotacapitalinvestimentos.com.br">Cota Capital Investimentos</a></div></div>Inteligência: Cota Capital Investimentos · Emissão: Tis Marketing Intelligence · CNPJ 10.853.561/0001-97<br>Dados de oferta: plataformas de comercialização de imóveis; os dados pertencem aos seus titulares. Não é recomendação de investimento.</footer></div><script src="/diario/diario.js"></script><script>
 (function(){var f=document.getElementById('f'),i=document.getElementById('email'),b=document.getElementById('go'),m=document.getElementById('m');
+[].forEach.call(f.querySelectorAll('input[name=regiao]'),function(c){c.addEventListener('change',function(){c.closest('.reg').classList.toggle('sel',c.checked)})});
 f.addEventListener('submit',function(e){e.preventDefault();var v=i.value.trim().toLowerCase();
 if(!DIARIO.emailOk(v)){DIARIO.msg(m,'Informe um e-mail válido para receber o Diário.','err');i.focus();return}
+var regs=[].map.call(f.querySelectorAll('input[name=regiao]:checked'),function(c){return c.value});
+if(!regs.length){DIARIO.msg(m,'Escolha pelo menos uma região.','err');return}
 b.disabled=true;b.textContent='Abrindo pagamento…';DIARIO.msg(m,'');
-DIARIO.post('/api/assinar',{email:v}).then(function(j){
+DIARIO.post('/api/assinar',{email:v,regioes:regs}).then(function(j){
  if(j.url){location.href=j.url;return}
  DIARIO.msg(m,j.erro||'Não foi possível abrir o pagamento agora. Tente novamente.','err');b.disabled=false;b.textContent='Assinar agora'})
 .catch(function(){DIARIO.msg(m,'Sem conexão. Tente novamente.','err');b.disabled=false;b.textContent='Assinar agora'})})})();
