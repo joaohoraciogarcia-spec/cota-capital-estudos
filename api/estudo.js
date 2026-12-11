@@ -74,7 +74,7 @@ function pagina(slug, { email, expirou }) {
 <header class="cci-nav"><a class="cci-brand" href="/"><span class="cci-seal"><img src="/assets/selo.png" alt=""></span><span><b>Cota Capital Intelligence</b><small>Mercado imobiliário do sul do Brasil</small></span></a><div class="cci-links" role="navigation" aria-label="Principal"><a href="/">Início</a><a href="/estudos" aria-current="page">Estudos</a><a href="/painel">Painel SC</a><span class="cci-news"><a href="/news" class="cci-news-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V5Zm13 4h3v9a2 2 0 0 1-4 0M7 9h7M7 12.5h7M7 16h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>News<em>SC</em></a><a href="/news-rs" class="cci-news-b">RS</a></span><a href="/diario" class="cci-cta">Diário</a></div></header>
 <main style="padding-bottom:64px"><p class="eyebrow">Cota Capital Intelligence · Estudo de mercado</p>
 <h1 style="max-width:22ch">${esc(titulo)}</h1>
-<p class="lede" style="margin-bottom:36px">Preços, estoque, tipologias, incorporadoras e as leituras de cada gráfico, atualizado todo mês pela SC Cota Capital Intelligence.</p>
+<p class="lede" style="margin-bottom:36px">${slug.startsWith('logistica') ? 'Portos, aluguel de galpões por bairro, preço da terra e a conta do galpão, com as leituras de cada gráfico, atualizado todo mês pela SC Cota Capital Intelligence.' : 'Preços, estoque, tipologias, incorporadoras e as leituras de cada gráfico, atualizado todo mês pela SC Cota Capital Intelligence.'}</p>
 ${renovar}
 <div class="duo">
 <div class="offer" id="comprar"><p class="plan">Acesso por ${DIAS_ACESSO} dias</p>
