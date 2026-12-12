@@ -5,7 +5,7 @@ const zlib = require('zlib');
 const { ESTUDOS, AMOSTRA_GERAL, vendavel, lerConvite, assinarSessao, cookieSessao, PRECO_ESTUDO, PRECO_RENOVACAO, DIAS_ACESSO, PIX, rpc, lerSessao, lerLead, chaveDerivada, crypto } = require('../lib/_lib');
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const brl = v => 'R$ ' + v.toFixed(2).replace('.', ',');
+const brl = v => 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const data = d => new Date(d).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
 
 function abrirEstudo(slug, pasta = 'estudos') {
@@ -61,7 +61,7 @@ function pagina(slug, { email, expirou }) {
   const renovar = expirou ? `
 <div class="offer" style="margin-bottom:24px"><p class="plan">Seu acesso expirou em ${esc(data(expirou))}</p>
 <h2 style="font-size:26px">Renove por mais ${DIAS_ACESSO} dias</h2>
-<p class="price"><span class="cur">R$</span><span class="val" style="font-size:52px">${PRECO_RENOVACAO.toFixed(2).replace('.', ',')}</span><span class="per">/ ${DIAS_ACESSO} dias</span></p>
+<p class="price"><span class="cur">R$</span><span class="val" style="font-size:52px">${String(PRECO_RENOVACAO).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}</span><span class="per">/ ${DIAS_ACESSO} dias</span></p>
 <ol class="inc" style="list-style:none"><li><span>Faça um Pix de ${brl(PRECO_RENOVACAO)} para a chave (celular) <b style="color:var(--ink);white-space:nowrap">${PIX.chave}</b></span></li><li><span>Envie o comprovante pelo WhatsApp com o seu e-mail (${esc(email)})</span></li><li><span>Liberamos o acesso em seguida, no mesmo login e código</span></li></ol>
 <a class="btn" href="${wa}" target="_blank" rel="noopener">Enviar comprovante no WhatsApp</a></div>` : '';
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -78,8 +78,8 @@ function pagina(slug, { email, expirou }) {
 ${renovar}
 <div class="duo">
 <div class="offer" id="comprar"><p class="plan">Acesso por ${DIAS_ACESSO} dias</p>
-<p class="price"><span class="cur">R$</span><span class="val">${PRECO_ESTUDO.toFixed(2).replace('.', ',')}</span></p>
-<p class="note">Pagamento único pelo Mercado Pago, no Pix ou cartão. Depois, renove por ${brl(PRECO_RENOVACAO)} a cada ${DIAS_ACESSO} dias, se quiser.</p>
+<p class="price"><span class="cur">R$</span><span class="val">${String(PRECO_ESTUDO).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}</span></p>
+<p class="note">Pagamento único pelo Mercado Pago, no Pix ou cartão. Depois, continue com a assinatura de ${brl(PRECO_RENOVACAO)} a cada ${DIAS_ACESSO} dias, se quiser.</p>
 <ul class="inc"><li>Estudo completo de ${esc(titulo)}, com todos os gráficos</li><li>Leitura "Interpretar cenário" em cada gráfico</li><li>Login próprio com e-mail e código pessoal</li></ul>
 <form id="fc" novalidate><label class="fld" for="ce">Seu e-mail</label><input id="ce" type="email" autocomplete="email" placeholder="seu@email.com.br" value="${esc(email || '')}" required>
 <button class="btn" id="cb" type="submit">Comprar acesso</button></form><p class="msg" id="cm" role="status" aria-live="polite"></p></div>

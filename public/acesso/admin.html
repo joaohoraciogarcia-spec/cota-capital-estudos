@@ -41,7 +41,7 @@ select{font:500 15px var(--b);color:var(--ink);background:#08121C;border:1px sol
 <div><label class="fld" for="ms">Estudo</label><select id="ms"></select></div>
 <div><label class="fld" for="mt">Tipo</label><select id="mt"><option value="manual">Venda por Pix</option><option value="cortesia">Convidado (sem cobrança)</option></select></div>
 <div><label class="fld" for="md">Prazo</label><select id="md"><option value="30">30 dias</option><option value="90">90 dias</option><option value="180">180 dias</option><option value="365">1 ano</option></select></div>
-<div id="mvw"><label class="fld" for="mv">Valor (R$)</label><input id="mv" type="text" inputmode="decimal" value="199,90"></div>
+<div id="mvw"><label class="fld" for="mv">Valor (R$)</label><input id="mv" type="text" inputmode="decimal" value="4.599,00"></div>
 <button class="btn" id="mb" type="submit">Liberar acesso</button></form>
 
 <div class="bar"><div class="chips" role="group" aria-label="Filtrar"><button class="chip" data-f="ativo" aria-pressed="true">Ativos</button><button class="chip" data-f="expirado" aria-pressed="false">Expirados</button><button class="chip" data-f="pendente" aria-pressed="false">Pendentes</button><button class="chip" data-f="" aria-pressed="false">Todos</button>
@@ -83,7 +83,7 @@ function convite(c){var amostra=c.estudo===d.amostra;return (amostra?'Olá! A Co
 $('tb').addEventListener('click',function(e){var l=e.target.closest('button[data-link]');if(l){var c=d.compras.find(function(x){return x.link===l.dataset.link});
   copiar(c?convite(c):l.dataset.link).then(function(){l.textContent='Copiado';msg($('am'),'Convite com o link copiado para '+l.dataset.e+'. É só colar no WhatsApp ou e-mail.','ok');setTimeout(function(){if(l.isConnected)l.textContent='Copiar link'},2000)},function(){msg($('am'),'Link de acesso: '+l.dataset.link,'ok')});return}
  var b=e.target.closest('button[data-a]');if(!b)return;
- var rot=b.dataset.a==='renovar'?'Confirmar Pix de R$ 59,90?':'Confirmar revogação?';
+ var rot=b.dataset.a==='renovar'?'Confirmar Pix de R$ 299,00?':'Confirmar revogação?';
  if(b.dataset.c!=='1'){b.dataset.c='1';b.dataset.t=b.textContent;b.textContent=rot;setTimeout(function(){if(b.isConnected&&b.dataset.c==='1'){b.dataset.c='';b.textContent=b.dataset.t}},5000);return}
  b.disabled=true;api({acao:b.dataset.a,id:b.dataset.id}).then(function(j){aplicar(j);msg($('am'),b.dataset.a==='renovar'?'Acesso renovado por mais 30 dias.':'Acesso revogado.','ok')})
  .catch(function(j){msg($('am'),(j&&j.erro)||'Não foi possível concluir.','err');b.disabled=false})});
@@ -91,7 +91,7 @@ $('mt').onchange=function(){$('mvw').style.visibility=this.value==='cortesia'?'h
 $('ms').onchange=function(){if(d&&this.value===d.amostra){$('mt').value='cortesia';$('mt').onchange()}};
 $('mf').addEventListener('submit',function(e){e.preventDefault();var em=$('me').value.trim().toLowerCase(),v=parseFloat(String($('mv').value).replace(/\./g,'').replace(',','.'));
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg($('am'),'Informe o e-mail do cliente.','err');$('me').focus();return}
- var tipo=$('mt').value;$('mb').disabled=true;api({acao:tipo,email:em,estudo:$('ms').value,valor:v||199.9,dias:Number($('md').value)}).then(function(j){aplicar(j);$('me').value='';
+ var tipo=$('mt').value;$('mb').disabled=true;api({acao:tipo,email:em,estudo:$('ms').value,valor:v||4599,dias:Number($('md').value)}).then(function(j){aplicar(j);$('me').value='';
   var est=$('ms').value,c=j.compras.find(function(x){return x.email===em&&x.estudo===est&&x.status==='pago'});
   var base=(tipo==='cortesia'?'Convidado liberado: ':'Acesso liberado para ')+em+'.';
   if(c&&c.link){copiar(convite(c)).then(function(){msg($('am'),base+' O convite com o link de acesso (sem senha) já foi copiado: é só colar no WhatsApp ou e-mail.','ok')},function(){msg($('am'),base+' Link de acesso (sem senha): '+c.link,'ok')})}
