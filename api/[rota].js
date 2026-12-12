@@ -15,6 +15,7 @@ const ROTAS = {
   'indicadores': require('../lib/h/indicadores'),
   'lead': require('../lib/h/lead'),
   'login': require('../lib/h/login'),
+  'parceria': require('../lib/h/parceria'),
   'webhook-mp': require('../lib/h/webhook-mp'),
 };
 

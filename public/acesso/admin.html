@@ -26,6 +26,7 @@ select{font:500 15px var(--b);color:var(--ink);background:#08121C;border:1px sol
 .manual h3{grid-column:1/-1;margin:0;font:800 17px var(--d)}.manual .btn{margin:0;width:auto;padding:14px 18px;font-size:15px}
 .manual input,.manual select{width:100%;padding:12px}
 @media (max-width:860px){.kpis{grid-template-columns:1fr 1fr}.manual{grid-template-columns:1fr}.tbl .hide{display:none}}
+.parc{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 24px}.parc h3{margin:0 0 4px;font:800 17px var(--d)}.parc .sub{color:var(--mut);font-size:14px;margin:0 0 14px}.pc{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}.pc b{font-size:15px}.pc .meta{font:400 13px/1.5 var(--m);color:var(--mut)}.pc p{margin:6px 0 0;color:var(--ink2);line-height:1.5;white-space:pre-wrap}.pc .acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.pc select{padding:7px 8px;font-size:13px}@media (max-width:860px){.pc{grid-template-columns:1fr}.pc .acts{justify-content:flex-start}}
 </style></head><body><div class="w">
 <nav><a class="brand" href="/estudos"><span class="seal"><img src="/diario/selo.png" alt=""></span><span><b>SC Cota Capital Intelligence</b><small>Admin · Vendas dos estudos</small></span></a><div class="links"><a href="/diario/admin">Admin do Diário</a></div></nav>
 
@@ -36,7 +37,7 @@ select{font:500 15px var(--b);color:var(--ink);background:#08121C;border:1px sol
 <main id="app" hidden>
 <div class="kpis"><div class="kpi gold"><b id="k-mes">—</b><span>Faturamento no mês</span></div><div class="kpi"><b id="k-at">—</b><span>Acessos ativos</span></div><div class="kpi"><b id="k-tot">—</b><span>Faturamento total</span></div><div class="kpi"><b id="k-pe">—</b><span>Aguardando pagamento</span></div></div>
 
-<form class="manual" id="mf" novalidate><h3>Liberar acesso manual: venda por Pix ou convidado</h3>
+<section class="parc" id="parc"><h3>Pedidos de parceria</h3><p class="sub">Quem pediu acesso aos estudos em troca de parceria. Ao aprovar, todos os estudos são liberados como convidado pelo prazo escolhido.</p><div id="pl"></div></section><form class="manual" id="mf" novalidate><h3>Liberar acesso manual: venda por Pix ou convidado</h3>
 <div><label class="fld" for="me">E-mail do cliente</label><input id="me" type="email" placeholder="cliente@email.com.br" required></div>
 <div><label class="fld" for="ms">Estudo</label><select id="ms"></select></div>
 <div><label class="fld" for="mt">Tipo</label><select id="mt"><option value="manual">Venda por Pix</option><option value="cortesia">Convidado (sem cobrança)</option></select></div>
@@ -69,9 +70,20 @@ function render(){
   var acoes=(c.status==='pago'&&c.link&&s==='ativo'?'<button class="mini" data-link="'+esc(c.link)+'" data-e="'+esc(c.email)+'" data-s="'+esc(c.estudo)+'">Copiar link</button>':'')+(c.status==='pago'?'<button class="mini" data-a="renovar" data-id="'+c.id+'">Renovar +30 dias</button><button class="mini danger" data-a="revogar" data-id="'+c.id+'">Revogar</button>':'');
   return '<tr><td>'+esc(c.email)+'</td><td>'+esc(d.estudos[c.estudo]||c.estudo)+'</td><td><span class="st '+s+'">'+s+'</span> <span class="mono">'+info+'</span></td><td class="mono">'+esc(c.status==='pago'?c.codigo||'—':'—')+'</td><td class="hide">'+esc(c.origem==='cortesia'?'convidado':c.origem)+'</td><td class="mono hide">'+(c.status==='pago'?brl(c.valor+c.renovado):'—')+'</td><td style="text-align:right;white-space:nowrap">'+acoes+'</td></tr>'}).join(''):'<tr><td colspan="7" class="empty">Nenhuma venda neste filtro ainda.</td></tr>';
 }
+var TIPO={incorporadora:'Incorporadora',dono_area_corretor:'Dono de área ou corretor',imobiliaria:'Imobiliária',fundo_investidor:'Fundo ou investidor',outro:'Outro'};
+function renderParc(){var P=d.parcerias||[],novos=P.filter(function(p){return p.status==='novo'}),outros=P.filter(function(p){return p.status!=='novo'}).slice(0,10);
+ $('pl').innerHTML=(novos.length?'':'<p class="sub" style="margin:0">Nenhum pedido novo.</p>')+novos.concat(outros).map(function(p){
+  var wa='https://wa.me/55'+String(p.whatsapp).replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');
+  var acts=p.status==='novo'?'<select data-dias="'+p.id+'" aria-label="Prazo do acesso"><option value="90">90 dias</option><option value="180">180 dias</option><option value="365">1 ano</option></select><button class="mini" data-pa="aprovar" data-id="'+p.id+'">Aprovar</button><button class="mini danger" data-pa="recusar" data-id="'+p.id+'">Recusar</button>':'<span class="st '+(p.status==='aprovado'?'ativo':'revogado')+'">'+p.status+'</span>';
+  return '<div class="pc"><div><b>'+esc(p.empresa||p.nome)+'</b> <span class="meta">· '+esc(TIPO[p.tipo]||p.tipo)+' · '+dt(p.criado_em)+' · via '+esc(d.estudos[p.estudo]||p.estudo)+'</span><div class="meta">'+esc(p.nome)+' · '+esc(p.email)+' · <a href="'+wa+'" target="_blank" rel="noopener" style="color:var(--ink2)">'+esc(p.whatsapp)+'</a></div><p>'+esc(p.oferta)+'</p></div><div class="acts">'+acts+'</div></div>'}).join('')}
+$('pl').addEventListener('click',function(e){var b=e.target.closest('button[data-pa]');if(!b)return;
+ if(b.dataset.c!=='1'){b.dataset.c='1';b.dataset.t=b.textContent;b.textContent=b.dataset.pa==='aprovar'?'Confirmar aprovação?':'Confirmar recusa?';setTimeout(function(){if(b.isConnected&&b.dataset.c==='1'){b.dataset.c='';b.textContent=b.dataset.t}},5000);return}
+ var sel=document.querySelector('select[data-dias="'+b.dataset.id+'"]'),dias=sel?Number(sel.value):90;b.disabled=true;
+ api({acao:'parceria_'+b.dataset.pa,id:b.dataset.id,dias:dias}).then(function(j){aplicar(j);msg($('am'),b.dataset.pa==='aprovar'?'Parceria aprovada: todos os estudos foram liberados por '+dias+' dias. Use "Copiar link" na lista abaixo para enviar o acesso.':'Pedido recusado.','ok');if(b.dataset.pa==='aprovar'){filtro='ativo';render()}})
+ .catch(function(j){msg($('am'),(j&&j.erro)||'Não foi possível concluir.','err');b.disabled=false})});
 function aplicar(j){if(j._s!==200)throw j;d=j;
  if(!$('ms').options.length){Object.keys(d.estudos).forEach(function(k){$('ms').add(new Option(d.estudos[k],k));$('fe').add(new Option(d.estudos[k],k))})}
- render()}
+ render();renderParc()}
 function carregar(){return api({acao:'lista'}).then(aplicar)}
 $('lf').addEventListener('submit',function(e){e.preventDefault();senha=$('pw').value;$('lb').disabled=true;msg($('lm'),'Entrando…');
  carregar().then(function(){$('login').hidden=true;$('app').hidden=false;try{sessionStorage.setItem('cci-adm',senha)}catch(_){}})

@@ -69,7 +69,7 @@ function pagina(slug, { email, expirou }) {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="/diario/diario.css"><link rel="stylesheet" href="/assets/site.css">
-<style>.duo{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}.alt{background:var(--card2);border:1px solid var(--line);border-radius:22px;padding:28px}.alt h2{font-size:24px}.alt p{color:var(--ink2);line-height:1.55;margin:0 0 18px}.sp{height:12px}.help{margin-top:16px;font-size:14px;color:var(--mut)}.help a{color:var(--ink2)}@media(max-width:860px){.duo,#amostra{grid-template-columns:1fr!important}#fa{grid-template-columns:1fr!important}}</style>
+<style>.duo{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}.alt{background:var(--card2);border:1px solid var(--line);border-radius:22px;padding:28px}.alt h2{font-size:24px}.alt p{color:var(--ink2);line-height:1.55;margin:0 0 18px}.sp{height:12px}.help{margin-top:16px;font-size:14px;color:var(--mut)}.help a{color:var(--ink2)}@media(max-width:860px){.duo,#amostra,#parceria{grid-template-columns:1fr!important}#fa,#fp{grid-template-columns:1fr!important}}</style>
 </head><body><div class="w">
 <header class="cci-nav"><a class="cci-brand" href="/"><span class="cci-seal"><img src="/assets/selo.png" alt=""></span><span><b>Cota Capital Intelligence</b><small>Mercado imobiliário do sul do Brasil</small></span></a><div class="cci-links" role="navigation" aria-label="Principal"><a href="/">Início</a><a href="/estudos" aria-current="page">Estudos</a><a href="/painel">Painel SC</a><span class="cci-news"><a href="/news" class="cci-news-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V5Zm13 4h3v9a2 2 0 0 1-4 0M7 9h7M7 12.5h7M7 16h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>News<em>SC</em></a><a href="/news-rs" class="cci-news-b">RS</a></span><a href="/diario" class="cci-cta">Diário</a></div></header>
 <main style="padding-bottom:64px"><p class="eyebrow">Cota Capital Intelligence · Estudo de mercado</p>
@@ -82,7 +82,8 @@ ${renovar}
 <p class="note">Pagamento único pelo Mercado Pago, no Pix ou cartão. Depois, continue com a assinatura de ${brl(PRECO_RENOVACAO)} a cada ${DIAS_ACESSO} dias, se quiser.</p>
 <ul class="inc"><li>Estudo completo de ${esc(titulo)}, com todos os gráficos</li><li>Leitura "Interpretar cenário" em cada gráfico</li><li>Login próprio com e-mail e código pessoal</li></ul>
 <form id="fc" novalidate><label class="fld" for="ce">Seu e-mail</label><input id="ce" type="email" autocomplete="email" placeholder="seu@email.com.br" value="${esc(email || '')}" required>
-<button class="btn" id="cb" type="submit">Comprar acesso</button></form><p class="msg" id="cm" role="status" aria-live="polite"></p></div>
+<button class="btn" id="cb" type="submit">Comprar acesso</button></form><p class="msg" id="cm" role="status" aria-live="polite"></p>
+<a class="btn ghost" href="#parceria" style="display:block;text-align:center;margin-top:10px;text-decoration:none">Acesso para parceiros</a></div>
 <div class="alt"><h2>Já comprei</h2><p>Entre com o e-mail da compra e o código de acesso que apareceu depois do pagamento.</p>
 <form id="fl" novalidate><label class="fld" for="le">E-mail</label><input id="le" type="email" autocomplete="email" placeholder="seu@email.com.br" value="${esc(email || '')}" required>
 <div class="sp"></div><label class="fld" for="lc">Código de acesso</label><input id="lc" type="password" autocomplete="one-time-code" placeholder="8 letras e números" required style="text-transform:uppercase;letter-spacing:.12em;font-family:var(--m)">
@@ -98,6 +99,18 @@ ${expirou ? '' : `<section class="alt" id="amostra" style="margin-top:20px;displ
 <div><label class="fld" for="ag">Empresa <span style="color:var(--mut);font-weight:400">(opcional)</span></label><input id="ag" type="text" autocomplete="organization"></div>
 <div style="grid-column:1/-1"><button class="btn ghost" id="ab" type="submit" style="margin-top:4px">Ver a amostra grátis</button><p class="msg" id="am" role="status" aria-live="polite"></p></div>
 </form></section>`}
+<section class="alt" id="parceria" style="margin-top:20px;display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start">
+<div><p class="eyebrow" style="margin-bottom:12px">Acesso para parceiros</p><h2>Acesse os estudos em parceria</h2><p>A Cota Capital libera os estudos completos para incorporadoras, donos de área, corretores, imobiliárias e investidores que queiram fazer negócios juntos.</p>
+<ul class="inc" style="margin:0"><li>Incorporadoras: terrenos, permutas e lançamentos para comercializar</li><li>Donos de área e corretores: mandatos de venda e co-corretagem</li><li>Imobiliárias: indicação de clientes e troca de dados de oferta</li><li>Fundos e investidores: coinvestimento nas áreas da carteira</li></ul></div>
+<form id="fp" novalidate style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div><label class="fld" for="pn">Nome</label><input id="pn" type="text" autocomplete="name" required></div>
+<div><label class="fld" for="pg">Empresa</label><input id="pg" type="text" autocomplete="organization"></div>
+<div><label class="fld" for="pe">E-mail</label><input id="pe" type="email" autocomplete="email" value="${esc(email || '')}" required></div>
+<div><label class="fld" for="pw">WhatsApp</label><input id="pw" type="tel" autocomplete="tel" inputmode="tel" placeholder="(47) 99999-9999" required></div>
+<div style="grid-column:1/-1"><label class="fld" for="pt">Tipo de parceria</label><select id="pt" required style="width:100%;font:500 16px var(--b);color:var(--ink);background:#08121C;border:1px solid var(--line);border-radius:12px;padding:14px"><option value="">Escolha</option><option value="incorporadora">Incorporadora ou construtora</option><option value="dono_area_corretor">Dono de área ou corretor</option><option value="imobiliaria">Imobiliária</option><option value="fundo_investidor">Fundo ou investidor</option><option value="outro">Outro</option></select></div>
+<div style="grid-column:1/-1"><label class="fld" for="po">O que você propõe</label><textarea id="po" rows="4" maxlength="1200" required placeholder="Ex.: tenho um terreno de 3.000 m² na Praia Brava para permuta" style="width:100%;font:500 16px/1.45 var(--b);color:var(--ink);background:#08121C;border:1px solid var(--line);border-radius:12px;padding:14px;resize:vertical"></textarea></div>
+<div style="grid-column:1/-1"><button class="btn" id="pb" type="submit" style="margin-top:4px">Enviar pedido de parceria</button><p class="msg" id="pm" role="status" aria-live="polite"></p></div>
+</form></section>
 </main>
 <footer class="cci-foot"><div class="cci-fr"><div class="cci-fb"><b>Cota Capital Intelligence</b><span>Inteligência de mercado imobiliário do sul do Brasil.</span></div><div class="cci-fl" role="navigation" aria-label="Rodapé"><a href="/">Início</a><a href="/estudos">Estudos</a><a href="/painel">Painel do Incorporador</a><a href="/news">News SC</a><a href="/news-rs">News RS</a><a href="/diario">Diário Imobiliário</a><a href="/diario/cancelar">Cancelar assinatura</a><a href="https://cotacapitalinvestimentos.com.br">Cota Capital Investimentos</a></div></div>Inteligência: Cota Capital Investimentos · Emissão: Tis Marketing Intelligence · CNPJ 10.853.561/0001-97<br>Dados de oferta: plataformas de comercialização de imóveis; os dados pertencem aos seus titulares. Não é recomendação de investimento.</footer>
 </div><script src="/diario/diario.js"></script><script>
@@ -117,6 +130,17 @@ var fa=$('fa');if(fa)fa.addEventListener('submit',function(e){e.preventDefault()
  DIARIO.post('/api/amostra',b).then(function(j){if(j.url){location.href=j.url;return}DIARIO.msg($('am'),j.erro||'Não foi possível liberar agora.','err');$('ab').disabled=false})
  .catch(function(){DIARIO.msg($('am'),'Sem conexão.','err');$('ab').disabled=false})});
 if(location.search.indexOf('amostra=1')>-1&&fa){fa.scrollIntoView({block:'center'})}
+var fp=$('fp');if(fp)fp.addEventListener('submit',function(e){e.preventDefault();
+ var b={estudo:${JSON.stringify(slug)},nome:$('pn').value.trim(),empresa:$('pg').value.trim(),email:$('pe').value.trim().toLowerCase(),whatsapp:$('pw').value.trim(),tipo:$('pt').value,oferta:$('po').value.trim()};
+ if(b.nome.length<2){DIARIO.msg($('pm'),'Informe seu nome.','err');$('pn').focus();return}
+ if(!DIARIO.emailOk(b.email)){DIARIO.msg($('pm'),'Informe um e-mail válido.','err');$('pe').focus();return}
+ if(b.whatsapp.replace(/\\D/g,'').length<10){DIARIO.msg($('pm'),'Informe um WhatsApp com DDD.','err');$('pw').focus();return}
+ if(!b.tipo){DIARIO.msg($('pm'),'Escolha o tipo de parceria.','err');$('pt').focus();return}
+ if(b.oferta.length<10){DIARIO.msg($('pm'),'Conte em uma ou duas frases o que você propõe.','err');$('po').focus();return}
+ $('pb').disabled=true;DIARIO.msg($('pm'),'Enviando…');
+ DIARIO.post('/api/parceria',b).then(function(j){if(j.ok){fp.reset();DIARIO.msg($('pm'),'Pedido enviado. A Cota Capital vai avaliar e responder pelo WhatsApp ou e-mail. Se aprovado, você recebe o acesso aos estudos.','ok');return}
+  DIARIO.msg($('pm'),j.erro||'Não foi possível enviar agora.','err');$('pb').disabled=false})
+ .catch(function(){DIARIO.msg($('pm'),'Sem conexão. Tente novamente.','err');$('pb').disabled=false})});
 $('fl').addEventListener('submit',function(e){e.preventDefault();var v=$('le').value.trim().toLowerCase(),c=$('lc').value.trim();
  if(!DIARIO.emailOk(v)||c.length<6){DIARIO.msg($('lm'),'Informe o e-mail da compra e o código.','err');return}
  $('lb').disabled=true;DIARIO.msg($('lm'),'Entrando…');
@@ -243,7 +267,7 @@ module.exports = async (req, res) => {
     if (slug === AMOSTRA_GERAL) return res.end(paginaConvite());
     if (req.query && req.query.amostra && lerLead(req)) {
       const html = await lerEstudo(slug, 'amostras');
-      const faixa = `<div style="position:sticky;top:0;z-index:99999;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;padding:10px 16px;background:#060A10;color:#EEF1F5;font:600 14px/1.3 system-ui,sans-serif">Você está vendo a amostra grátis de ${esc(ESTUDOS[slug])}<a href="/acesso/${slug}" style="color:#10161D;background:#E3B95C;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:700">Comprar o estudo completo · R$ 199,90</a></div>`;
+      const faixa = `<div style="position:sticky;top:0;z-index:99999;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;padding:10px 16px;background:#060A10;color:#EEF1F5;font:600 14px/1.3 system-ui,sans-serif">Você está vendo a amostra grátis de ${esc(ESTUDOS[slug])}<a href="/acesso/${slug}" style="color:#10161D;background:#E3B95C;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:700">Comprar o estudo completo · R$ ${String(PRECO_ESTUDO).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}</a><a href="/acesso/${slug}#parceria" style="color:#EEF1F5;text-decoration:underline">Acesso para parceiros</a></div>`;
       return res.end(html.replace(/<body([^>]*)>/i, (m) => m + faixa));
     }
     return res.end(pagina(slug, { email, expirou: email && expira ? expira : null }));
